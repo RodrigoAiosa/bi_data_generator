@@ -24,6 +24,9 @@ import requests
 import streamlit as st
 
 _TIMEOUT_SEG = 6
+# Sessão única: reaproveita a conexão TLS (keep-alive) entre as chamadas ao Supabase/IBGE
+# em vez de refazer o handshake a cada requisição.
+_SESSAO = requests.Session()
 _EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$")
 # Celular: só dígitos, DDD + número (fixo: 10, celular: 11 dígitos no padrão BR).
 _CELULAR_REGEX = re.compile(r"^\d{10,11}$")
@@ -72,7 +75,7 @@ def buscar_cidades(uf: str) -> list[str]:
     por causa disso (mesmo espírito "best-effort" do resto do arquivo).
     """
     try:
-        resp = requests.get(
+        resp = _SESSAO.get(
             f"https://servicodados.ibge.gov.br/api/v1/localidades/estados/{uf}/municipios",
             timeout=_TIMEOUT_SEG,
         )
@@ -94,7 +97,7 @@ def email_cadastrado(email: str) -> Optional[bool]:
     if not url or not key or not email:
         return None
     try:
-        resp = requests.post(
+        resp = _SESSAO.post(
             f"{url}/rest/v1/rpc/email_cadastrado",
             json={"p_email": email.strip()},
             headers={
@@ -123,7 +126,7 @@ def obter_id_registro(email: str) -> Optional[int]:
     if not url or not key or not email:
         return None
     try:
-        resp = requests.post(
+        resp = _SESSAO.post(
             f"{url}/rest/v1/rpc/obter_id_registro",
             json={"p_email": email.strip()},
             headers={
@@ -150,7 +153,7 @@ def _rpc(nome: str, payload: dict):
     if not url or not key:
         return None
     try:
-        resp = requests.post(
+        resp = _SESSAO.post(
             f"{url}/rest/v1/rpc/{nome}",
             json=payload,
             headers={
@@ -214,7 +217,7 @@ def cadastrar(nome_completo: str, sexo: str, email: str, celular: str,
         "cidade": cidade.strip(),
     }
     try:
-        resp = requests.post(
+        resp = _SESSAO.post(
             f"{url}/rest/v1/registros",
             json=payload,
             headers={

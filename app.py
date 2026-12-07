@@ -320,7 +320,6 @@ def _gerar_com_progresso(setor: str, n_linhas: int, data_inicio, data_fim, anoma
         f"✅ Done in {t_total:.1f}s ({sum(len(df) for df in tabelas.values()):,} total rows)"
     )
     bar.progress(100, text=msg_final)
-    time.sleep(0.4)
     bar.empty()
     status.empty()
     # Diferente da barra (efêmera), esta legenda de tempo fica visível
