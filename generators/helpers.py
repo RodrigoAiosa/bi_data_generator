@@ -151,7 +151,7 @@ def to_zip(tables: dict[str, "pd.DataFrame"], extra_files: dict[str, str] | None
     arquivos adicionais no zip (ex.: {"model.tmdl": conteudo_tmdl}).
     """
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as zf:
         for name, df in tables.items():
             csv_buf = io.StringIO()
             df.to_csv(csv_buf, index=False)

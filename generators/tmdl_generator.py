@@ -52,7 +52,7 @@ def _dados_embutidos_b64(df: pd.DataFrame) -> str:
     d = d.astype(object).where(d.notna(), None)
     bruto = json.dumps(d.values.tolist(), ensure_ascii=False, default=str, separators=(",", ":")).encode("utf-8")
     # Binary.Decompress(Compression.Deflate) espera deflate "cru" (sem cabeçalho zlib)
-    co = zlib.compressobj(9, zlib.DEFLATED, -15)
+    co = zlib.compressobj(6, zlib.DEFLATED, -15)
     return base64.b64encode(co.compress(bruto) + co.flush()).decode("ascii")
 
 
