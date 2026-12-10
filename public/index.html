@@ -18,21 +18,22 @@
       <li><b aria-hidden="true">⭐</b><span data-i18n="ben_2">Modelo estrela + medidas DAX + .pbip</span></li>
       <li><b aria-hidden="true">🗄️</b><span data-i18n="ben_3">SQL para SQL Server, PostgreSQL e MySQL</span></li>
     </ul>
-    <figure class="previa" aria-label="Modelo estrela gerado pela ferramenta">
-      <figcaption data-i18n="previa_t">Modelo estrela gerado em segundos</figcaption>
-      <svg viewBox="0 0 440 170" role="img" aria-label="FatoVendas conectada a DimCalendario, DimProduto, DimCliente e DimLoja">
-        <g class="lig"><path d="M220 85 L100 30M220 85 L340 30M220 85 L100 140M220 85 L340 140" /></g>
-        <g class="dim"><rect x="20" y="14" width="124" height="32" rx="6"/><rect x="296" y="14" width="124" height="32" rx="6"/><rect x="20" y="124" width="124" height="32" rx="6"/><rect x="296" y="124" width="124" height="32" rx="6"/></g>
-        <rect class="fato" x="150" y="64" width="140" height="42" rx="8"/>
-        <g class="txt"><text x="82" y="34" text-anchor="middle">DimCalendario</text><text x="358" y="34" text-anchor="middle">DimProduto</text><text x="82" y="144" text-anchor="middle">DimCliente</text><text x="358" y="144" text-anchor="middle">DimLoja</text><text class="tf" x="220" y="90" text-anchor="middle">FatoVendas</text></g>
-      </svg>
+    <figure class="previa painel" aria-label="Exemplo do painel Power BI gerado pela ferramenta">
+      <figcaption data-i18n="previa_t">Painel de exemplo que você recebe pronto</figcaption>
+      <div class="pv-kpis">
+        <div><small data-i18n="pv_k1">Receita total</small><b>R$ 4,2 mi</b></div>
+        <div><small data-i18n="pv_k2">Margem</small><b>31,4%</b></div>
+        <div><small data-i18n="pv_k3">Ticket médio</small><b>R$ 186</b></div>
+      </div>
+      <svg viewBox="0 0 272 76" preserveAspectRatio="none" role="img" aria-label="Gráfico de colunas de receita por mês"><g class="bars"><rect x="6" y="43" width="14" height="27" rx="2"/><rect x="28" y="38" width="14" height="32" rx="2"/><rect x="50" y="40" width="14" height="30" rx="2"/><rect x="72" y="33" width="14" height="37" rx="2"/><rect x="94" y="28" width="14" height="42" rx="2"/><rect x="116" y="30" width="14" height="40" rx="2"/><rect x="138" y="25" width="14" height="45" rx="2"/><rect x="160" y="20" width="14" height="50" rx="2"/><rect x="182" y="22" width="14" height="48" rx="2"/><rect x="204" y="17" width="14" height="53" rx="2"/><rect x="226" y="12" width="14" height="58" rx="2"/><rect x="248" y="7" width="14" height="63" rx="2"/></g></svg>
+      <code class="pv-dax">Receita Total = SUM ( FatoVendas[valor] )</code>
+      <p class="pv-modelo"><span class="f">FatoVendas</span><span>DimCalendario</span><span>DimProduto</span><span>DimCliente</span><span>DimLoja</span></p>
     </figure>
   </section>
   <section class="gate-form" aria-labelledby="gate-titulo">
    <div class="card gate-card">
     <header class="gate-topo">
       <h2 id="gate-titulo" data-i18n="card_t">Criar acesso gratuito</h2>
-      <p class="prova" id="prova"><i aria-hidden="true"></i><span id="prova-t" data-i18n="prova_fb">Mais de 4 milhões de acessos únicos</span></p>
       <p class="muted" data-i18n="card_p">Leva menos de 1 minuto</p>
     </header>
     <div class="tabs" role="tablist" aria-label="Acesso">
@@ -64,11 +65,12 @@
           <label><span class="rot"><b data-i18n="f_cidade">Cidade</b><i class="ast" aria-hidden="true"> *</i></span><select name="cidade" id="sel-cidade" required disabled aria-describedby="d-cid"></select><small class="dica" id="d-cid" aria-live="polite"></small></label>
         </div>
       </fieldset>
-      <button class="btn primario grande" id="btn-continuar" type="button" data-i18n="btn_continuar">Continuar →</button>
+      <button class="btn primario grande" id="btn-continuar" type="button" data-i18n="btn_continuar">Continuar — falta só 1 passo →</button>
       <div class="acoes2" id="acoes-2" hidden>
         <button class="btn voltar" id="btn-voltar" type="button" data-i18n="btn_voltar">← Voltar</button>
         <button class="btn primario grande" id="btn-cadastrar" type="submit" data-i18n="btn_cadastrar">Cadastrar e entrar</button>
       </div>
+      <p class="prova" id="prova"><i aria-hidden="true"></i><span id="prova-t" data-i18n="prova_fb">Mais de 4 milhões de acessos únicos</span></p>
       <p class="confianca" id="confianca" data-i18n="confianca">🔒 Usamos seus dados só para identificar seu acesso e melhorar a ferramenta.</p>
     </form>
     </div>
